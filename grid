@@ -1,0 +1,53 @@
+import java.util.*;
+
+public class GridText {
+    private ArrayList<String> gridText;
+
+    public GridText(String source, String delimiter) {
+        gridText = new ArrayList<>();
+        String[] parts = source.split(delimiter);
+        for (String part : parts) {
+            gridText.add(part);
+        }
+    }
+
+    public GridText(Scanner source, int numLines) {
+        gridText = new ArrayList<>();
+        int count = 0;
+        while (source.hasNextLine() && count < numLines) {
+            gridText.add(source.nextLine());
+            count++;
+        }
+    }
+
+    public int numRows() {
+        return gridText.size();
+    }
+
+    public int length(int row) {
+        if (row < 0 || row >= gridText.size()) {
+            return -1; // invalid row
+        }
+        return gridText.get(row).length();
+    }
+
+    public Character at(int row, int col) {
+        if (row < 0 || row >= gridText.size()) {
+            return null;
+        }
+        String line = gridText.get(row);
+        if (col < 0 || col >= line.length()) {
+            return null;
+        }
+        return line.charAt(col);
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (String row : gridText) {
+            sb.append(row).append("\n");
+        }
+        return sb.toString();
+    }
+}
